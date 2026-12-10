@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Player</string>
+    <string name="tab_videos">Videos</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_music">Music</string>
+    <string name="tab_more">More</string>
+    <string name="search_hint">Search videos and music</string>
+    <string name="perm_rationale">Smart Player needs media permission to find the videos and music on this device.</string>
+    <string name="no_media">No media found yet</string>
+    <string name="playback_channel">Playback</string>
+</resources>
