@@ -1,4 +1,4 @@
-# Build Report — AllPlay V1.0
+# Build Report — Smart Player V1.0 (project: allplay-player)
 
 Fresh project, built from zero on 2026-12-10. Nothing was copied from any
 earlier project: sources, resources, wrapper and verification artifacts were
@@ -8,7 +8,7 @@ resources).
 
 ## Identity
 
-- App name / label: **AllPlay**, package `com.allplay.player`
+- App name / label: **Smart Player** (renamed from the working name AllPlay at the user's order, 2026-12-10; package unchanged), package `com.allplay.player`
 - Kotlin 2.0.20, Java 17, compileSdk/targetSdk 34, minSdk 24
 - versionName `1.0`, versionCode `1`
 - Engine: **Media3 ExoPlayer 1.4.1** (`media3-exoplayer`, `media3-ui`,
@@ -53,7 +53,7 @@ on headers/sections.
 | 4 | Floating play: real Android PiP (button + auto on leave while playing) | Done | Aspect ratio from the actual video; controls hidden in PiP |
 | 5 | Music: MediaStore audio list, player screen with album art, queue = list, shared background service | Done | Art from embedded picture via MediaMetadataRetriever |
 | 6 | Private folder: 4-digit PIN (SHA-256 hash), copy-in, list/play/delete inside | Done (copy semantics) | "Move to Private" **copies** into internal storage and leaves the original in the gallery untouched — by design, stated in the UI and here |
-| 7 | Video → audio converter to `Downloads/AllPlay/*.m4a`, MediaExtractor+MediaMuxer, progress dialog | Done | Bit-exact audio-track copy, no re-encode; the file is M4A (AAC/MP3 track as stored), not a re-encoded MP3 |
+| 7 | Video → audio converter to `Downloads/SmartPlayer/*.m4a`, MediaExtractor+MediaMuxer, progress dialog | Done | Bit-exact audio-track copy, no re-encode; the file is M4A (AAC/MP3 track as stored), not a re-encoded MP3 |
 | 8 | Search videos + music by name (music also by artist) | Done | Live filter from the home search bar |
 | 9 | Share via system share sheet; details dialog (name, path, size, duration, format, resolution) | Done | Shares the MediaStore content URI with read grant |
 | 10 | Settings: default speed, resume on/off, accent/theme info, about/version, Console, crash-log view | Done | |
@@ -79,7 +79,7 @@ on headers/sections.
 |---|---|
 | Media3 1.4.1 POMs/AARs fetched fresh from Google Maven (+ core 1.8.0, media 1.7.0, recyclerview 1.3.0, annotation, guava 33.0.0-android, kotlin-stdlib 2.0.20 from Maven Central) | OK — 17 jars in `verify/jars/` |
 | `aapt2 compile` of all app resources | OK |
-| `aapt2 link` (android.jar API 34, R generated into `verify/gen/com/allplay/player/R.java` from THIS project's resources; verification-only manifest copy with `package=` injected, as AGP supplies it from `namespace` in real builds) | OK — badging: `com.allplay.player`, label `AllPlay`, minSdk 24, targetSdk 34 |
+| `aapt2 link` (android.jar API 34, R generated into `verify/gen/com/allplay/player/R.java` from THIS project's resources; verification-only manifest copy with `package=` injected, as AGP supplies it from `namespace` in real builds) | OK — badging: `com.allplay.player`, label `Smart Player` (re-verified after the rename: aapt2 compile+link OK, badging shows application-label:'Smart Player', Kotlin compile-check 0 errors, 35 classes), minSdk 24, targetSdk 34 |
 | Standalone Kotlin compile of ALL 18 app sources + generated R (kotlin-compiler-embeddable 2.0.20, real Media3/androidx classes.jars + android.jar) | **exit 0, 0 errors, 0 warnings**, 35 class files produced |
 | Emoji scan of all Kotlin sources, layouts and values | **0 hits** |
 | Gradle wrapper present | `gradlew` (genuine 8.7 script, 8,714 bytes, executable) + `gradle/wrapper/gradle-wrapper.jar` (43,453 bytes) + `gradle-wrapper.properties` (gradle-8.7-bin.zip) |
